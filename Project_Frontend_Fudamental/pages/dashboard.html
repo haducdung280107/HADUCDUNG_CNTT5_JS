@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý danh mục</title>
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/base.css">
+</head>
+<body>
+
+    <div class="main">
+        <div class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-fire"></i>
+                <img src="../assets/icons/Fire.png"alt="">
+                <span>Ecommerce</span>
+            </div>
+            <div class="menu">
+                    <a href="../pages/reset.html "class="item">
+                    <img src="../assets/icons/Home.png"alt="">
+                    <i class="fa-solid fa-house"></i> Thống kê
+                    </a>
+                <div class="item active">
+                     <img src="../assets/icons/Cash.png"alt="">
+                    <i class="fa-solid fa-folder"></i> Danh mục
+                </div>
+                    <a href="./product-manager.html" class="item">
+                    <img src="../assets/icons/Cash2.png"alt="">
+                    <i class="fa-solid fa-box"></i> Sản phẩm
+                    </a>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="top">
+                <i class="fa-regular fa-bell"></i>
+                <img src="../assets/icons/Bell.png"alt="">
+                <img src="../assets/images/Ellipse 6.png" class="avatar">
+            </div>
+
+            <div class="body">
+                <div class="header">
+                    <h2>Danh mục</h2>
+                    <button class="add">Thêm mới danh mục</button>
+                </div>
+
+                <div class="filter">
+                    <div class="dropdown">
+                            <select class="selectrun" id="filterStatus">
+                                <option value="all">Tất cả</option>
+                                <option value="ACTIVE">Đang hoạt động</option>
+                                <option value="INACTIVE">Ngừng hoạt động</option>
+                            </select>
+                       
+                    </div>
+                    <div class="search">
+                        <input type="text" placeholder="Tìm kiếm danh mục theo tên" id="searchInput">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+                </div>
+
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th id="sortCode" style="cursor: pointer;">
+                                Mã danh mục<i class="fa-solid fa-sort"></i>
+                            </th>
+                            
+                            <th id="sortName" style="cursor: pointer;">
+                                Tên danh mục <i class="fa-solid fa-sort"></i>
+                            </th>
+                            
+                            <th>Trạng thái</th>
+                            <th>Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody id="list">
+                        <tr>
+                            <td>DM001</td>
+                            <td>Quần áo</td>
+                            <td><span class="st-active">● Đang hoạt động</span></td>
+                            <td class="action">
+                                <button class="trashdelete" onclick="prepareDelete(this)"><img src="../assets/icons/_Button base.png"alt=""></button>
+                                <button class="penciledit" onclick="editCate(this)"><img src="../assets/icons/_Button base2.png"alt=""></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>DM002</td>
+                            <td>Kính mắt</td>
+                            <td><span class="st-stop">● Ngừng hoạt động</span></td>
+                            <td class="action">
+                                <button class="trashdelete" onclick="prepareDelete(this)"><img src="../assets/icons/_Button base.png"alt=""></button>
+                                <button class="penciledit" onclick="editCate(this)"><img src="../assets/icons/_Button base2.png"alt=""></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="paging">
+                    <div class="numbers">
+                        <button><img src="../assets/icons/arrow left.png"alt=""></button>
+                        <button class="current">1</button>
+                        <button>2</button>
+                        <button>3</button>
+                        <button>4</button>
+                        <button>5</button>
+                        <button>6</button>
+                        <button>7</button>
+                        <button>...</button>
+                        <button>20</button>
+                        <button><img src="../assets/icons/arrow right.png"alt=""></button>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Thêm danh mục -->
+    <div class="overlay hide" id="modal">
+        <div class="modal">
+            <div class="modal-header">
+            <h3>Thêm mới danh mục</h3>
+            <i class="close" id="closeBtn"></i>
+            </div>
+        <form id="addForm">
+            <div class="field">
+                <label>Mã danh mục<span>*</span></label>
+                <input type="text" id="idInput" placeholder="Nhập mã danh mục">
+                <small class="error">Mã danh mục không được để trống</small>
+            </div>
+            <div class="field">
+                <label>Tên danh mục<span>*</span></label>
+                <input type="text" id="nameInput" placeholder="Nhập tên danh mục">
+                <small class="error">Tên danh mục không được để trống</small>
+            </div>
+            <div class="status-group">
+                <label>Trạng thái</label>
+                <div class="radio">
+                    <input type="radio" name="status" checked value="active"> Đang hoạt động
+                    <input type="radio" name="status" value="stop"> Ngừng hoạt động
+                </div>
+            </div>
+            <div class="actions">
+                <button type="button" class="cancel" id="cancelBtn">Hủy</button>
+                <button class="submit">Thêm</button>
+            </div>
+        </form>
+        </div>
+    </div>
+    <!-- Cập nhật danh mục -->
+     <div class="overlay hide" id="editModal">
+        <div class="modal">
+            <div class="modal-header">
+            <h3>Cập nhật danh mục</h3>
+            <i class="close" id="closeBtnEdit"></i>
+            </div>
+        <form id="editForm">
+           <div class="field">
+                <label>Mã danh mục<span>*</span></label>
+                <input type="text" id="editIdInput" placeholder="Nhập mã danh mục">
+                <small class="error">Mã danh mục không được để trống</small>
+            </div>
+            <div class="field">
+                <label>Tên danh mục<span>*</span></label>
+                <input type="text" id="editNameInput" placeholder="Nhập tên danh mục">
+                <small class="error">Tên danh mục không được để trống</small>
+            </div>
+            <div class="status-group">
+                <label>Trạng thái</label>
+                <div class="radio">
+                    <input type="radio" name="status" checked value="active"> Đang hoạt động
+                    <input type="radio" name="status" value="stop"> Ngừng hoạt động
+                </div>
+            </div>
+            <div class="actions">
+                <button type="button" class="cancel" id="cancelBtnEdit">Hủy</button>
+                <button class="submit" onclick="">Lưu</button>
+            </div>
+        </form>
+        </div>
+    </div>
+    <!-- Xoá danh mục -->
+     <div class="overlay hide" id="deleteModal">
+    <div class="modal delete-confirm">
+        <div class="confirm-icon">
+            <img src="../assets/images/alert-circle.png" alt="!"> </div>
+        <div class="confirm-content">
+            <h3>Xác nhận</h3>
+            <p>Bạn có chắc chắn muốn xóa sản phẩm <strong id="deleteTargetName">Táo đỏ</strong> khỏi hệ thống không?</p>
+        </div>
+        <div class="actions">
+            <button class="cancel" id="cancelDeleteBtn">Hủy</button>
+            <button class="submit btn-danger" id="confirmDeleteBtn">Xóa</button>
+        </div>
+    </div>
+</div>
+
+<div class="toast hide" id="successToast">
+    <div class="toast-content">
+        <i class="fa-solid fa-circle-check" style="color: #4caf50;"></i>
+        <div>
+            <strong style="display: block;">Thành công</strong>
+            <p style="margin: 0; font-size: 13px;">Xóa sản phẩm thành công</p>
+        </div>
+    </div>
+    <span class="close-toast" style="cursor: pointer; margin-left: 15px;">&times;</span>
+</div>
+
+    <script src="../js/dashboard.js"></script>
+</body>
+</html>

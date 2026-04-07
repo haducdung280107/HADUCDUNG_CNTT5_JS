@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý sản phẩm</title>
+    <link rel="stylesheet" href="../css/product-manager.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+
+    <div class="main">
+        <div class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-fire"></i>
+                <img src="../assets/icons/Fire.png"alt="">
+                <span>Ecommerce</span>
+            </div>
+            <div class="menu">
+                    <a href="../pages/reset.html "class="item">                    
+                    <img src="../assets/icons/Home.png"alt="">
+                    <i class="fa-solid fa-house"></i> Thống kê
+                    </a>
+                    <a href="./dashboard.html" class="item">
+                    <img src="../assets/icons/Cash.png"alt="">
+                    <i class="fa-solid fa-folder"></i> Danh mục
+                    </a>
+                <div class="item active">
+                    <img src="../assets/icons/Cash2.png"alt="">
+                    <i class="fa-solid fa-box"></i> Sản phẩm
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="top">
+                <i class="fa-regular fa-bell"></i>
+                <img src="../assets/icons/Bell.png"alt="">
+                <img src="../assets/images/Ellipse 6.png" class="avatar">
+            </div>
+
+            <div class="body">
+                <div class="header">
+                    <h2>Sản phẩm</h2>
+                    <button class="add">Thêm mới sản phẩm</button>
+                </div>
+
+                <div class="filter">
+                    <div class="dropdown">
+                        <div class="select">
+                            <select class="selectrun">
+                                <option>Lọc theo danh mục</option>
+                                <option>Tất cả</option>
+                                <option>Máy tính</option>
+                                <option>Điện thoại</option>
+                        </select>
+                        </div>
+                    </div>
+                    <div class="dropdown">
+                        <select class="selectrun">
+                                <option>Đang hoạt động</option>
+                                <option>Tất cả</option>
+                                <option>Ngừng hoạt động</option>
+                        </select>
+                    </div>
+
+                    <div class="search">
+                        <input type="text" placeholder="Tìm kiếm sản phẩm theo tên">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+                </div>
+
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Mã sản phẩm</th>
+                            <th>Tên sản phẩm <i class="fa-solid fa-arrow-down"></i></th>
+                            <th>Giá <i class="fa-solid fa-arrow-down"></i></th>
+                            <th>Số lượng</th>
+                            <th>Giảm giá</th>
+                            <th>Trạng thái</th>
+                            <th>Chức năng</th>
+                        </tr>
+                    </thead>
+                    <tbody id="list">
+                        <tr>
+                            <td>SP001</td>
+                            <td>Iphone 12 Pro</td>
+                            <td>12.000.000 đ</td>
+                            <td>10</td>
+                            <td>0%</td>
+                            <td><span class="st-active">● Đang hoạt động</span></td>
+                            <td class="action">
+                                <button class="trashdelete"><img src="../assets/icons/_Button base.png"alt=""></button>
+                                <button class="penciledit"><img src="../assets/icons/_Button base2.png"alt=""></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>SP002</td>
+                            <td>Samsung Galaxy X20</td>
+                            <td>21.000.000 đ</td>
+                            <td>100</td>
+                            <td>5%</td>
+                            <td><span class="st-stop">● Ngừng hoạt động</span></td>
+                            <td class="action">
+                                <button class="trashdelete"><img src="../assets/icons/_Button base.png"alt=""></button>
+                                <button class="penciledit"><img src="../assets/icons/_Button base2.png"alt=""></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="paging">
+                    <div class="numbers">
+                        <button><img src="../assets/icons/arrow left.png"alt=""></button>
+                        <button class="current">1</button>
+                        <button>2</button>
+                        <button>3</button>
+                        <button>4</button>
+                        <button>5</button>
+                        <button>6</button>
+                        <button>7</button>
+                        <button>...</button>
+                        <button>20</button>
+                        <button><img src="../assets/icons/arrow right.png"alt=""></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Hàm thêm sản phẩm -->
+    <div id="productModal" class="modal-overlay">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Thêm mới sản phẩm</h3>
+            <span class="close-modal">&times;</span>
+        </div>
+        <form id="productForm">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Mã sản phẩm <span>*</span></label>
+                    <input type="text" id="productId" placeholder="Nhập mã sản phẩm">
+                    <small class="error-msg"></small>
+                </div>
+                <div class="form-group">
+                    <label>Tên sản phẩm <span>*</span></label>
+                    <input type="text" id="productName" placeholder="Nhập tên sản phẩm">
+                    <small class="error-msg"></small>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Danh mục <span>*</span></label>
+                    <select id="productCategory">
+                        <option value="Điện thoại">Điện thoại</option>
+                        <option value="Máy tính">Máy tính</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Trạng thái</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="status" value="active" checked> Đang hoạt động</label>
+                        <label><input type="radio" name="status" value="inactive"> Ngừng hoạt động</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Số lượng</label>
+                    <input type="number" id="productQty" value="1">
+                </div>
+                <div class="form-group">
+                    <label>Giá</label>
+                    <input type="text" id="productPrice" value="10.000.000">
+                </div>
+                <div class="form-group">
+                    <label>Giảm giá (%)</label>
+                    <input type="number" id="productDiscount" value="10">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Hình ảnh <span>*</span></label>
+                <input type="text" id="productImage" placeholder="Link hình ảnh">
+            </div>
+
+            <div class="form-group">
+                <label>Chi tiết sản phẩm</label>
+                <textarea id="productDesc" rows="4"></textarea>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn-cancel" id="btnCancel">Hủy</button>
+                <button type="submit" class="btn-submit">Thêm</button>
+            </div>
+        </form>
+    </div>
+</div>
+    <!-- Hàm cập nhật sản phẩm -->
+<div id="productModal" class="modal-overlay">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="modalTitle">Thêm mới sản phẩm</h3>
+            <span class="close-modal">&times;</span>
+        </div>
+        <form id="productForm">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Mã sản phẩm <span>*</span></label>
+                    <input type="text" id="productId" placeholder="Nhập mã sản phẩm">
+                </div>
+                <div class="form-group">
+                    <label>Tên sản phẩm <span>*</span></label>
+                    <input type="text" id="productName" placeholder="Nhập tên sản phẩm">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Danh mục <span>*</span></label>
+                    <select id="productCategory">
+                        <option value="Điện thoại">Điện thoại</option>
+                        <option value="Máy tính">Máy tính</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Trạng thái</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="status" value="active" id="stActive" checked> Đang hoạt động</label>
+                        <label><input type="radio" name="status" value="inactive" id="stInactive"> Ngừng hoạt động</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Số lượng</label>
+                    <input type="number" id="productQty" value="1">
+                </div>
+                <div class="form-group">
+                    <label>Giá</label>
+                    <input type="text" id="productPrice" value="10.000.000">
+                </div>
+                <div class="form-group">
+                    <label>Giảm giá (%)</label>
+                    <input type="number" id="productDiscount" value="10">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Hình ảnh <span>*</span></label>
+                <input type="text" id="productImage" placeholder="Link hình ảnh">
+            </div>
+
+            <div class="form-group">
+                <label>Chi tiết sản phẩm</label>
+                <textarea id="productDesc" rows="4"></textarea>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn-cancel">Hủy</button>
+                <button type="submit" class="btn-submit" id="btnSubmit">Thêm</button>
+            </div>
+        </form>
+    </div>
+</div>
+<script src="../js/product-manager.js"></script>
+</body>
+</html>

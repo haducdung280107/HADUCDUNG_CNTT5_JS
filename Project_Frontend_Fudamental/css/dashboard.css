@@ -1,0 +1,272 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif, Arial;
+}
+
+body {
+    background-color: #f4f7f6;
+}
+
+.main {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 240px;
+    background: #fff;
+    padding: 20px;
+    border-right: 1px solid #eee;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 40px;
+}
+
+.logo i { color: #ff4d4f; }
+
+.menu .item {
+    padding: 12px 15px;
+    border-radius: 8px;
+    color: #666;
+    cursor: pointer;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    Text-decoration: none;
+}
+
+.menu .active {
+    background: #e6f7ff;
+    color: #1890ff;
+}
+
+.content { flex: 1; }
+
+.top {
+    height: 60px;
+    background: #fff;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 0 30px;
+    gap: 20px;
+}
+
+.avatar { border-radius: 50%; width: 35px; height: 35px; }
+
+.body {
+    padding: 30px;
+    background: #fff;
+    margin: 20px;
+    border-radius: 12px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.add {
+    background: #5c93ff;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.filter {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.dropdown {
+    position: relative;
+    width: 200px;
+    cursor: pointer;
+}
+
+.selectrun {
+    padding: 8px 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    outline: none;
+    font-size: 13px;
+    color: #444;
+    min-width: 200px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.options {
+    position: absolute;
+    top: 110%;
+    left: 0;
+    width: 100%;
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    list-style: none;
+    z-index: 100;
+    display: none; 
+}
+
+.dropdown:hover .options { display: block; }
+
+.options li {
+    padding: 10px 15px;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.options li:hover { background: #f5f5f5; color: #1890ff; }
+
+.search {
+    position: relative;
+    width: 250px;
+}
+
+.search input {
+    width: 100%;
+    padding: 8px 35px 8px 15px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.search i {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #999;
+}
+
+.table { width: 100%; border-collapse: collapse; }
+
+.table th {
+    text-align: left;
+    padding: 15px;
+    color: #888;
+    border-bottom: 1px solid #eee;
+    font-size: 13px;
+}
+
+.table td {
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+
+.st-active {
+    color: #52c41a;
+    background: #f6ffed;
+    padding: 4px 12px;
+    border-radius: 15px;
+    font-size: 12px;
+}
+
+.st-stop {
+    color: #ff4d4f;
+    background: #fff1f0;
+    padding: 4px 12px;
+    border-radius: 15px;
+    font-size: 12px;
+}
+
+.action {
+    display: flex;
+    gap: 20px;
+}
+.action button {
+    background: none;
+    border: none;
+}
+
+.trashdelete { color: #ff4d4f; cursor: pointer; font-size: 18px; }
+.penciledit { color: #faad14; cursor: pointer; font-size: 18px; }
+
+.paging {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 30px;
+}
+
+.numbers { display: flex; gap: 8px; }
+
+.paging button {
+    min-width: 32px;
+    height: 32px;
+    border: 1px solid #ddd;
+    background: #fff;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+    color: #666;
+}
+
+.paging .current {
+    background: #1890ff;
+    color: #fff;
+    border-color: #1890ff;
+}
+
+/* Modal Xóa */
+.delete-confirm {
+    width: 450px !important;
+    text-align: left;
+}
+.btn-danger {
+    background-color: #d93939 !important; 
+}
+.confirm-content h3 {
+    margin-bottom: 10px;
+}
+.confirm-content p {
+    color: #666;
+    margin-bottom: 20px;
+}
+
+/* Toast thông báo góc phải */
+.toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background-color: #2b3648; 
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    z-index: 9999;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+}
+
+.toast.hide {
+    display: none; 
+}
+
+.toast-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}

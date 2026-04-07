@@ -1,0 +1,149 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+body {
+    background: #fdfdfd;
+}
+
+.container {
+    display: flex;
+    height: 100vh;
+}
+
+.sidebar {
+    width: 260px;
+    background: #f8f9fa;
+    border-right: 1px solid #eee;
+    padding: 24px 0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    padding: 0 24px;
+    gap: 10px;
+    margin-bottom: 40px;
+}
+
+.logo img {
+    width: 24px;
+    height: 24px;
+}
+
+.logo span {
+    font-weight: bold;
+    font-size: 20px;
+    color: #333;
+}
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.item {
+    display: flex;
+    align-items: center;
+    padding: 12px 24px;
+    text-decoration: none;
+    color: #555;
+    font-size: 15px;
+    gap: 12px;
+    transition: 0.2s;
+    cursor: pointer;
+}
+
+.item i, .item img {
+    width: 18px;
+    font-size: 18px;
+}
+
+.item:hover {
+    background: #f0f0f0;
+}
+
+/* Phần sửa đổi*/
+.item:first-child {
+    background: #e7f1ff;
+    color: #0d6efd;
+    border-radius: 0 20px 20px 0;
+    margin-right: 15px;
+}
+/* Reset lại màu cho các thẻ a phía sau */
+.menu a.item {
+    background: transparent;
+    color: #555;
+    border-radius: 0;
+    margin-right: 0;
+}
+
+.menu a.item:hover {
+    background: #f0f0f0;
+}
+
+.main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.header {
+    height: 70px;
+    background: white;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 40px;
+    gap: 25px;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.actions img:not(.avatar) {
+    width: 20px;
+    cursor: pointer;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.logout {
+    display: flex;
+    align-items: center;
+    padding: 10px 20px;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #444;
+    font-size: 14px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    background: white;
+}
+
+.logout:hover {
+    background: #fafafa;
+}
+
+.content {
+    padding: 40px;
+}
+
+h1 {
+    font-size: 28px;
+    font-weight: bold;
+    color: #222;
+}

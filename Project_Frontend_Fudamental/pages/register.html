@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng ký tài khoản</title>
+    <link rel="stylesheet" href="../css/register.css">
+</head>
+<body>
+
+    <div class="wrapper">
+        <div class="box">
+            <h1 class="title">Đăng ký tài khoản</h1>
+            <p class="desc">Đăng ký tài khoản để sử dụng dịch vụ</p>
+
+            <form>
+                <div class="row">
+                    <div class="field">
+                        <label>Họ và tên đệm</label>
+                        <input type="text" id="categorysurname">
+                        <span class="error" id="error-surname"></span>
+                    </div>
+                    <div class="field">
+                        <label>Tên</label>
+                        <input type="text" id="categoryname">
+                        <span class="error" id="error-name"></span>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label>Email</label>
+                    <input type="email" placeholder="you@company.com" id="categoryemail">
+                    <span class="error" id="error-email"></span>
+                </div>
+
+                <div class="field">
+                    <label>Mật khẩu</label>
+                    <input type="password" id="categorypassword">
+                    <span class="error" id="error-password"></span>
+                </div>
+
+                <div class="field">
+                    <label>Xác nhận mật khẩu</label>
+                    <input type="password" id ="categoryconfirm">
+                    <span class="error" id="error-confrim"></span>
+                </div>
+
+                <div class="agree">
+                    <input type="checkbox" id="check">
+                    <label for="check">Bạn đồng ý với <a href="#">chính sách và điều khoản</a></label>
+                    <span class = "error" id="error-check"></span>
+                </div>
+
+                <button class="button" onclick="addCategory(event)">Đăng ký</button>
+            </form>
+
+            <p class="footer">Bạn đã có tài khoản? <a href="./login.html">Đăng nhập</a></p>
+        </div>
+    </div>
+    <script src="../js/register.js"></script>
+</body>
+</html>

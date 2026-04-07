@@ -1,0 +1,146 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif, Arial;
+}
+
+body {
+    background-color: #F8F9FA;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.login-wrapper {
+    width: 100%;
+    max-width: 800px;
+    padding: 20px;
+}
+
+.error{
+    color: red;
+    font-weight: 400;
+}
+
+.login-container {
+    background: #FFFFFF;
+    padding: 60px 80px;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    text-align: left;
+}
+
+h1 {
+    font-size: 40px;
+    font-weight: 700;
+    color: #000;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #666;
+    margin-bottom: 40px;
+    font-size: 16px;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #E0E0E0;
+    border-radius: 8px;
+    background-color: #F9F9F9;
+    font-size: 16px;
+    outline: none;
+}
+
+.form-group input.rim{
+    border-color: red;
+}
+
+.form-group input:focus {
+    border-color: #3B71ED;
+}
+
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    font-size: 14px;
+}
+
+.checkbox-container {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    color: #666;
+}
+
+.checkbox-container input {
+    margin-right: 8px;
+    width: 18px;
+    height: 18px;
+}
+
+.forgot-password {
+    color: #3B71ED;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.btn-login {
+    width: 100%;
+    padding: 15px;
+    background-color: #3B71ED;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-login:hover {
+    background-color: #2D5BCA;
+}
+
+.footer-text {
+    text-align: center;
+    margin-top: 25px;
+    color: #666;
+    font-size: 14px;
+}
+
+.footer-text a {
+    color: #3B71ED;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    .login-container {
+        padding: 40px 20px;
+    }
+    
+    h1 {
+        font-size: 28px;
+    }
+
+    .login-wrapper {
+        max-width: 400px;
+    }
+}
